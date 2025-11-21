@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  anime-manager:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./anime_data.json:/app/anime_data.json
+      - ./pending_updates.json:/app/pending_updates.json
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
